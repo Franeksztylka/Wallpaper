@@ -1,0 +1,66 @@
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body {
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background-color: #1c130c;
+	font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, monospace;
+}
+
+.container {
+	display: inline-block;
+}
+
+.main-text {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	animation:
+		typing 5s steps(23),
+		cursor 0.4s step-end infinite alternate;
+	font-size: 5em;
+	letter-spacing: 3px;
+	color: #f1e4d6;
+	border-right: 5px solid;
+}
+
+.choice {
+	margin-top: 3em;
+	display: flex;
+	color: #f1e4d6;
+}
+
+button {
+	position: relative;
+
+	color: #f1e4d6;
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 2.2em;
+}
+
+button:hover {
+	border-bottom: 1px solid #e0975a;
+	color: #e0975a;
+}
+
+@keyframes cursor {
+	50% {
+		border-color: transparent;
+	}
+}
+
+@keyframes typing {
+	from {
+		width: 0;
+	}
+}
