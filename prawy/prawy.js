@@ -65,7 +65,7 @@ function updateEvents() {
 		return day + event.godzina + '  ' + event.tytul
 	})
 
-	fillList('#events', 448, 84, lines.length ? lines : ['brak spotkań'], 30)
+	fillList('#events', 448, 84, lines.length ? lines : [CONFIG.brakSpotkan || 'brak spotkań'], 30)
 }
 
 function updateClock() {
@@ -232,7 +232,39 @@ window.wallpaperPropertyListener = {
 	},
 }
 
+// ---------- dane z pomocnika (Linear, Slack, kalendarz) ----------
+// Źródło niepodłączone zostawia wpisy z config.js.
+async function loadHelperData() {
+	if (typeof HELPER_TOKEN === 'undefined') return
+	try {
+		const response = await fetch('http://127.0.0.1:8770/dane?token=' + HELPER_TOKEN)
+		const data = await response.json()
+
+		if (data.zadania.status === 'ok') CONFIG.zadania = data.zadania.items
+		if (data.zadania.status === 'error') CONFIG.zadania = ['błąd pobierania']
+		if (data.slack.status === 'ok') CONFIG.slack = data.slack.items
+		if (data.slack.status === 'error') CONFIG.slack = ['błąd pobierania']
+		if (data.spotkania.status === 'ok') {
+			CONFIG.spotkania = data.spotkania.items
+			CONFIG.brakSpotkan = 'brak spotkań'
+		}
+		if (data.spotkania.status === 'error') {
+			CONFIG.spotkania = []
+			CONFIG.brakSpotkan = 'błąd pobierania'
+		}
+	} catch (error) {
+		console.log(error)
+		CONFIG.zadania = CONFIG.slack = ['pomocnik nie działa']
+		CONFIG.spotkania = []
+		CONFIG.brakSpotkan = 'pomocnik nie działa'
+	}
+	fillStaticData()
+	updateEvents()
+}
+
 fillStaticData()
+loadHelperData()
+setInterval(loadHelperData, 3 * 60 * 1000)
 createGoals()
 renderGoals()
 setInterval(renderGoals, 60 * 1000)
