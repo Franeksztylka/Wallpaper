@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lewy monitor</title>
+    <link rel="stylesheet" href="./lewy.css">
+</head>
+
+<body>
+
+    <div class="zegar">
+        <div class="czas">
+            <span class="godzina">00</span>:<span class="minuta">00</span>:<span class="sekunda">00</span>
+        </div>
+        <div class="data"></div>
+    </div>
+    <div class="kafelki">
+        <div class="pogoda kafelek">
+            <p class="tytul">Pogoda · Łaskarzew</p>
+            <p class="temperatura" id="stopnie">3°C</p>
+            <p class="opis" id="opis">pochmurno</p>
+            <p class="opis" id="jutro">jutro 1° · śnieg</p>
+        </div>
+        <div class="spotify kafelek">
+            <p class="tytul">Teraz gra · Spotify</p>
+            <p class="utwor">Tytuł utworu</p>
+            <p class="opis">Wykonawca</p>
+        </div>
+        <div class="dzis kafelek">
+            <p class="tytul">Na dziś</p>
+            <p id="wschod">wschód –</p>
+            <p id="zachod">zachód –</p>
+            <p class="opis" id="dzien-roku"></p>
+        </div>
+    </div>
+    <div class="fale">
+        <svg viewBox="0 0 680 120" preserveAspectRatio="none">
+            <path class="fala fala1" d="M-100 45Q0 15 90 45T280 45T470 45T660 45T850 45V120H-100Z" />
+            <path class="fala fala2" d="M-100 70Q10 100 120 70T340 70T560 70T780 70V120H-100Z" />
+        </svg>
+    </div>
+
+    <script src="./lewy.js"></script>
+</body>
+
+</html>
