@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prawy monitor</title>
+    <link rel="stylesheet" href="./prawy.css">
+</head>
+
+<body>
+
+    <!-- Ekran 1: powitanie i wybór trybu -->
+    <svg id="menu" class="screen" viewBox="0 0 680 340">
+        <text x="340" y="150" class="greeting"><tspan id="typed"></tspan><tspan class="cursor">|</tspan></text>
+        <g id="choice">
+            <g class="button" data-go="work" tabindex="0" role="button">
+                <rect class="hit" x="200" y="182" width="130" height="34" />
+                <text x="265" y="204">&gt; praca</text>
+                <rect class="underline" x="225" y="212" width="80" height="1.5" />
+            </g>
+            <text x="340" y="204" class="muted">|</text>
+            <g class="button" data-go="chill" tabindex="0" role="button">
+                <rect class="hit" x="350" y="182" width="170" height="34" />
+                <text x="435" y="204">&gt; zwykły użytek</text>
+                <rect class="underline" x="368" y="212" width="134" height="1.5" />
+            </g>
+        </g>
+    </svg>
+
+    <!-- Ekran 2: praca (Jarvis) -->
+    <svg id="work" class="screen" viewBox="0 0 680 340">
+        <g class="arcs">
+            <path class="draw" pathLength="1" style="--d:.9s" d="M340 66A104 104 0 0 1 444 170" />
+            <path class="draw" pathLength="1" style="--d:1s" d="M444 170A104 104 0 0 1 340 274" />
+            <path class="draw" pathLength="1" style="--d:1.1s" d="M340 274A104 104 0 0 1 236 170" />
+            <path class="draw" pathLength="1" style="--d:1s" d="M236 170A104 104 0 0 1 340 66" />
+        </g>
+        <g class="points">
+            <circle style="--x:-60px; --y:-50px" cx="340" cy="66" r="4" />
+            <circle style="--x:180px; --y:-60px" cx="444" cy="170" r="4" />
+            <circle style="--x:70px; --y:45px" cx="340" cy="274" r="4" />
+            <circle style="--x:-180px; --y:60px" cx="236" cy="170" r="4" />
+        </g>
+        <g class="rings">
+            <circle cx="340" cy="170" r="90" stroke-width="3" stroke-dasharray="150 45 50 30" />
+            <circle cx="340" cy="170" r="74" stroke-width="10" stroke-dasharray="30 6" opacity=".3" />
+            <circle cx="340" cy="170" r="60" />
+        </g>
+        <circle class="pulse" cx="340" cy="170" r="104" />
+        <text id="work-clock" class="core" x="340" y="182"></text>
+
+        <g class="leads">
+            <path class="draw" pathLength="1" style="--d:2.7s" d="M266 96L232 62H24" />
+            <path class="draw" pathLength="1" style="--d:2.7s" d="M266 244L232 236H24" />
+            <path class="draw" pathLength="1" style="--d:2.7s" d="M414 96L448 62H656" />
+        </g>
+
+        <g class="labels">
+            <text x="24" y="52" class="title">LINEAR · DO ZROBIENIA</text>
+            <g id="tasks"></g>
+            <text x="24" y="226" class="title">SLACK</text>
+            <g id="slack"></g>
+            <text x="448" y="52" class="title">KALENDARZ</text>
+            <g id="events"></g>
+        </g>
+
+        <g class="button" data-go="menu" tabindex="0" role="button">
+            <rect class="hit" x="270" y="306" width="140" height="26" />
+            <text x="340" y="323" class="muted">← zmień tryb</text>
+        </g>
+    </svg>
+
+    <!-- Ekran 3: zwykły użytek, czyli "Mój wieczór" -->
+    <svg id="chill" class="screen" viewBox="0 0 680 340">
+        <text x="24" y="34" class="title">MÓJ WIECZÓR</text>
+
+        <g id="segments"></g>
+        <circle class="draw inner" pathLength="1" style="--d:.1s" cx="220" cy="170" r="82" />
+
+        <g class="labels">
+            <text id="done-count" x="220" y="176" class="core"></text>
+            <text id="done-message" x="220" y="198" class="muted"></text>
+            <g id="goals"></g>
+
+            <rect class="card" x="370" y="232" width="280" height="68" rx="8" />
+            <text x="386" y="250" class="title">UNITED</text>
+            <text id="match" x="448" y="250" class="left"></text>
+            <path class="line" d="M386 260H634" />
+            <text id="book" x="386" y="278" class="left"></text>
+            <rect class="track" x="386" y="287" width="248" height="4" />
+            <rect id="progress" x="386" y="287" width="0" height="4" />
+        </g>
+
+        <g class="button" data-go="menu" tabindex="0" role="button">
+            <rect class="hit" x="270" y="306" width="140" height="26" />
+            <text x="340" y="323" class="muted">← zmień tryb</text>
+        </g>
+        <g class="button" data-go="edit" tabindex="0" role="button">
+            <rect class="hit" x="560" y="18" width="100" height="26" />
+            <text x="610" y="34" class="muted">edytuj cele</text>
+        </g>
+    </svg>
+
+    <!-- Ekran 4: edytor celów -->
+    <svg id="edit" class="screen" viewBox="0 0 680 340">
+        <text x="340" y="50" class="title centered">WYBIERZ CELE NA WIECZÓR</text>
+        <text id="edit-info" x="340" y="72" class="muted"></text>
+        <g id="options"></g>
+        <g class="button" data-go="chill" tabindex="0" role="button">
+            <rect class="hit" x="280" y="296" width="120" height="28" />
+            <text x="340" y="315">gotowe</text>
+            <rect class="underline" x="310" y="322" width="60" height="1.5" />
+        </g>
+    </svg>
+
+    <script src="./config.js"></script>
+    <script src="./prawy.js"></script>
+</body>
+
+</html>

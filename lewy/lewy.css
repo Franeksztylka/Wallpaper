@@ -92,3 +92,24 @@ body {
 		transform: translateX(-60px);
 	}
 }
+
+#okladka {
+	float: left;
+	width: 4em;
+	height: 4em;
+	margin-right: 1em;
+	border-radius: 4px;
+}
+
+.pasek {
+	clear: both;
+	height: 4px;
+	margin-top: 1em;
+	background: #3a2819;
+}
+
+#postep {
+	width: 0;
+	height: 100%;
+	background: #e0975a;
+}

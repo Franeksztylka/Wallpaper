@@ -74,6 +74,24 @@ function updateDayOfYear() {
 	document.querySelector('#dzien-roku').textContent = 'dzień roku ' + day + '/' + allDays
 }
 
+if (window.wallpaperRegisterMediaPropertiesListener) {
+	window.wallpaperRegisterMediaPropertiesListener(event => {
+		document.querySelector('#utwor').textContent = event.title || 'Nic nie gra'
+		document.querySelector('#wykonawca').textContent = event.artist || ''
+	})
+
+	window.wallpaperRegisterMediaThumbnailListener(event => {
+		const okladka = document.querySelector('#okladka')
+		okladka.src = event.thumbnail
+		okladka.hidden = false
+	})
+
+	window.wallpaperRegisterMediaTimelineListener(event => {
+		const procent = event.duration ? (event.position / event.duration) * 100 : 0
+		document.querySelector('#postep').style.width = procent + '%'
+	})
+}
+
 updateClock()
 updateWeather()
 updateDayOfYear()
